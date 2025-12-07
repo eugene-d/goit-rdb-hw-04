@@ -1,0 +1,38 @@
+USE LibraryManagement;
+
+INSERT INTO authors (author_name) VALUES
+('George Orwell'),
+('J.K. Rowling');
+
+INSERT INTO genres (genre_name) VALUES
+('Dystopian Fiction'),
+('Fantasy');
+
+INSERT INTO books (title, publication_year, author_id, genre_id) VALUES
+('1984', 1949, 1, 1),
+('Harry Potter and the Philosopher''s Stone', 1997, 2, 2);
+
+INSERT INTO users (username, email) VALUES
+('john_doe', 'john@example.com'),
+('jane_smith', 'jane@example.com');
+
+INSERT INTO borrowed_books (book_id, user_id, borrow_date, return_date) VALUES
+(1, 1, '2024-01-15', '2024-02-15'),
+(2, 2, '2024-02-01', NULL);
+
+SELECT
+    bb.borrow_id,
+    u.username,
+    u.email,
+    b.title AS book_title,
+    b.publication_year,
+    a.author_name,
+    g.genre_name,
+    bb.borrow_date,
+    bb.return_date
+FROM borrowed_books bb
+INNER JOIN users u ON bb.user_id = u.user_id
+INNER JOIN books b ON bb.book_id = b.book_id
+INNER JOIN authors a ON b.author_id = a.author_id
+INNER JOIN genres g ON b.genre_id = g.genre_id
+ORDER BY bb.borrow_date DESC;
